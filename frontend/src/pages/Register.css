@@ -1,0 +1,358 @@
+
+.tg-register-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  background: #fff;
+  font-family: inherit;
+}
+
+.tg-register-visual {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 38px 9%;
+  color: white;
+  overflow: hidden;
+  background:
+    linear-gradient(110deg, rgba(4,18,37,.93), rgba(7,34,61,.65)),
+    url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1500&q=85")
+    center/cover no-repeat;
+}
+
+.tg-register-visual::after {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(222,190,115,.2);
+  border-radius: 50%;
+  right: -220px;
+  bottom: -170px;
+}
+
+.tg-register-brand {
+  position: relative;
+  z-index: 1;
+  color: white;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.tg-register-brand > span {
+  color: #e5c477;
+  margin-right: 8px;
+  font-size: 30px;
+}
+
+.tg-register-brand small,
+.tg-register-mobile-brand small {
+  color: #d9b76a;
+  font-size: 11px;
+  vertical-align: super;
+}
+
+.tg-register-visual-content {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  animation: tgRegisterUp .8s ease both;
+}
+
+.tg-register-kicker,
+.tg-register-label {
+  color: #e0c176;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.tg-register-visual-content h1 {
+  font-size: clamp(43px, 5vw, 65px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+.tg-register-visual-content h1 span {
+  color: #e5c477;
+}
+
+.tg-register-visual-content > p {
+  color: #cbd6e3;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 410px;
+}
+
+.tg-register-points {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 34px;
+  color: #e0e7ef;
+  font-size: 12px;
+}
+
+.tg-register-points span {
+  color: #e5c477;
+  margin-right: 10px;
+}
+
+.tg-register-footer {
+  position: relative;
+  z-index: 1;
+  color: #bdcbd9;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.tg-register-panel {
+  display: grid;
+  place-items: center;
+  padding: 40px 30px;
+  background: #fff;
+}
+
+.tg-register-form-wrap {
+  width: 100%;
+  max-width: 420px;
+  animation: tgRegisterUp .7s ease both;
+}
+
+.tg-register-mobile-brand {
+  display: none;
+  text-decoration: none;
+  color: #102743;
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 35px;
+}
+
+.tg-register-heading {
+  margin-bottom: 26px;
+}
+
+.tg-register-heading h2 {
+  color: #102743;
+  font-size: 36px;
+  letter-spacing: -1.5px;
+  margin: 12px 0 7px;
+}
+
+.tg-register-heading h2 span {
+  color: #b9974f;
+}
+
+.tg-register-heading p {
+  color: #8490a0;
+  font-size: 12px;
+}
+
+.tg-register-field {
+  margin-bottom: 16px;
+}
+
+.tg-register-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #293d57;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.tg-register-input {
+  height: 47px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  border: 1px solid #e1e6ed;
+  border-radius: 9px;
+  background: #fbfcfe;
+  transition: .25s;
+}
+
+.tg-register-input:focus-within {
+  border-color: #c3a153;
+  box-shadow: 0 0 0 4px rgba(195,161,83,.12);
+  background: #fff;
+}
+
+.tg-register-input > span {
+  color: #b3934e;
+  font-size: 16px;
+}
+
+.tg-register-input input {
+  flex: 1;
+  width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #142b48;
+  font-size: 12px;
+}
+
+.tg-register-input input::placeholder {
+  color: #aab3c0;
+}
+
+.tg-register-input button {
+  border: none;
+  background: none;
+  color: #a28340;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tg-register-terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 20px 0;
+  color: #748196;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.tg-register-terms-check input {
+  margin-top: 3px;
+  accent-color: #b8954c;
+}
+
+.tg-register-terms-check a {
+  color: #a28340;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.tg-register-message {
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.tg-register-message.error {
+  background: #fff0ed;
+  color: #a34335;
+}
+
+.tg-register-message.success {
+  background: #edf8f1;
+  color: #267347;
+}
+
+.tg-register-submit {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  background: linear-gradient(110deg, #102b4b, #173e63);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 9px 20px rgba(16,43,75,.16);
+  transition: .3s;
+}
+
+.tg-register-submit span {
+  color: #e5c477;
+  font-size: 18px;
+}
+
+.tg-register-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 25px rgba(16,43,75,.24);
+}
+
+.tg-register-login {
+  text-align: center;
+  margin-top: 25px;
+  color: #8490a0;
+  font-size: 11px;
+}
+
+.tg-register-login a {
+  color: #a28340;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.tg-register-back {
+  display: block;
+  width: fit-content;
+  margin: 25px auto 0;
+  color: #52647b;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+@keyframes tgRegisterUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 850px) {
+  .tg-register-page {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .tg-register-visual {
+    padding: 30px 7%;
+  }
+
+  .tg-register-visual-content h1 {
+    font-size: 43px;
+  }
+}
+
+@media (max-width: 700px) {
+  .tg-register-page {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-register-visual {
+    display: none;
+  }
+
+  .tg-register-panel {
+    min-height: 100vh;
+    padding: 30px 22px;
+  }
+
+  .tg-register-mobile-brand {
+    display: block;
+  }
+}
+
+@media (max-width: 400px) {
+  .tg-register-heading h2 {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-register-form-wrap,
+  .tg-register-visual-content {
+    animation: none;
+  }
+}

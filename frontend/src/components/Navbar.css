@@ -1,0 +1,358 @@
+
+.premium-navbar {
+  width: 100%;
+  height: 95px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  position: relative;
+  z-index: 100;
+  background: #071629;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  animation: navbarEnter .7s ease both;
+}
+
+.menu-toggle {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  background: rgba(255,255,255,.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.menu-toggle:hover {
+  background: #d6b477;
+  border-color: #d6b477;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  border-radius: 5px;
+  background: white;
+  transition: .3s ease;
+}
+
+.menu-toggle:hover span {
+  background: #071629;
+}
+
+.menu-toggle.active span:first-child {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:last-child {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.brand-logo {
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: -1px;
+}
+
+.brand-logo span,
+.side-menu-header h2 span {
+  color: #d6b477;
+}
+
+.brand-logo small {
+  color: #d6b477;
+  margin-left: 5px;
+  display: inline-block;
+  animation: starRotate 5s linear infinite;
+}
+
+.premium-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.premium-nav-links a,
+.nav-login {
+  color: #c4cfdd;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.premium-nav-links a:hover,
+.nav-login:hover {
+  color: #d6b477;
+}
+
+.premium-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-register {
+  color: #071629;
+  background: #d6b477;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 14px 20px;
+  border-radius: 5px;
+  transition: .3s;
+}
+
+.nav-register:hover {
+  background: #f0d5a4;
+  color: #071629;
+  transform: translateY(-2px);
+}
+
+/* Menu background overlay */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  transition: .35s ease;
+}
+
+.menu-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Side menu */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(420px, 88vw);
+  height: 100dvh;
+  padding: 35px 32px;
+  z-index: 200;
+  background: #0b1729;
+  border-right: 1px solid rgba(255,255,255,.12);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-105%);
+  transition: transform .45s cubic-bezier(.22,1,.36,1);
+  overflow-y: auto;
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.side-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.side-menu-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d6b477;
+  font-weight: 800;
+}
+
+.side-menu-header h2 {
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.menu-close {
+  width: 38px;
+  height: 38px;
+  color: white;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  font-size: 27px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.menu-close:hover {
+  color: #071629;
+  background: #d6b477;
+  transform: rotate(90deg);
+}
+
+.side-menu-links {
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  gap: 5px;
+}
+
+.side-menu-links a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #bdc9d9;
+  text-decoration: none;
+  padding: 12px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: background .25s, color .25s, transform .25s;
+}
+
+.side-menu.open .side-menu-links a {
+  animation: menuItemEnter .4s ease forwards;
+  animation-delay: calc(var(--item-index) * 35ms);
+}
+
+.side-menu-links a:hover,
+.side-menu-links a.selected {
+  color: #d6b477;
+  background: rgba(214,180,119,.10);
+  transform: translateX(5px);
+}
+
+.menu-item-number {
+  color: #73849a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.menu-arrow {
+  margin-left: auto;
+  opacity: 0;
+  transition: .25s;
+}
+
+.side-menu-links a:hover .menu-arrow {
+  opacity: 1;
+}
+
+.side-menu-footer {
+  margin-top: auto;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.side-menu-footer p {
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.side-menu-footer span {
+  color: #d6b477;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@keyframes navbarEnter {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes starRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes menuItemEnter {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 1050px) {
+  .premium-navbar {
+    padding: 0 4%;
+    gap: 18px;
+  }
+
+  .premium-nav-links {
+    gap: 14px;
+  }
+
+  .premium-nav-links a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 760px) {
+  .premium-navbar {
+    height: 76px;
+    padding: 0 5%;
+    gap: 13px;
+  }
+
+  .brand-logo {
+    font-size: 21px;
+  }
+
+  .premium-nav-links {
+    display: none;
+  }
+
+  .premium-nav-actions {
+    margin-left: auto;
+    gap: 12px;
+  }
+
+  .nav-register {
+    padding: 11px 13px;
+    font-size: 11px;
+  }
+
+  .nav-login {
+    font-size: 12px;
+  }
+
+  .side-menu {
+    padding: 25px 22px;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-logo {
+    font-size: 18px;
+  }
+
+  .nav-login {
+    display: none;
+  }
+
+  .menu-toggle {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

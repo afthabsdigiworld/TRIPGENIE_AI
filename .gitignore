@@ -1,0 +1,11 @@
+.history/
+**/.env
+**/.env.*
+!**/.env.example
+**/venv/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+**/db.sqlite3
+**/dist/
